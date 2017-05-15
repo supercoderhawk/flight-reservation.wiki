@@ -64,8 +64,23 @@ flightID:NJ1009,flightSerial:AAA170529-NJ1009,startTime:'10:00:00',arrivalTime:'
 flightSerial:1,price:100
 ```
 
+### 默认账号
+
+管理员：账号：root，密码：123456
+用户：身份证：12345678，密码：123456
+
 ### 输入规则
 
 1. 添加航班时，必须指定航班ID`flightID`，航班序列号`flightSerial`，起始时间`startTime`，到达时间`arrivalTime`，起飞城市`startCity`，到达城市`arrivalCity`，起飞日期`departureDate`，价格`price`和座位容量`seatCapacity`，如果没有指定到达日期`arrivalDate`，默认为和起飞日期相同，如果起飞和降落跨越零点，必须设置，否则验证不通过。
 2. 时间格式：24小时制，时分秒均为2位数组，用英文冒号隔开，如`14:24:23`，日期格式：`2017-02-12`，年月日之间用间隔号连接。
 3. 管理员只能更新密码
+
+## 实现说明
+
+### 账号密码
+
+1. 密码通过加密后存储，加密算法为SHA-256，具体加密方法如下，其中password为明文密码，salt为注册时随机生成的字符串，称为密码盐：
+    1. 管理员：`Encrypt(userName+Encrypt(password)+salt)`
+    2. 用户：`Encrypt(IdentityID+Encrypt(password)+salt)`
+    
+
