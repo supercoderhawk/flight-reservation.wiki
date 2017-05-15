@@ -1,3 +1,71 @@
-Welcome to the flight-reservation wiki!
-
 # 一些说明
+
+源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1
+
+jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar
+
+注：由于使用了持续集成，在修改源码提交后上面两个链接中的文件会同步更新。
+
+## 目录结构
+
+```
+.
+├── main    
+│   ├── java
+│   │   └── com
+│   │       └── airline
+│   │           ├── aspectj # 业务类的横切类
+│   │           ├── bean    # 数据模型
+│   │           ├── dao     # 基本数据操作类
+│   │           ├── service # 业务类，实现所要求的业务逻辑
+│   │           └── utils   # 工具类
+│   └── resources           # 初始化数据和常量数据
+└── test    # 测试代码目录
+    ├── java
+    │   └── com
+    │       └── airline
+    │           ├── service
+    │           └── utils
+    └── resources
+
+```
+
+* 主类是`com.airline.Reservation`，里面主要是和命令行交互的代码，通过调用`service`包中的函数完成操作。
+* `com.airline.DataSource`是数据类，应用程序所有的数据均通过其存储，在程序生命周期中只有一个实例，在主类中初始化。
+
+## 依赖和启动
+
+运行本程序的jre版本至少是1.8，推荐安装最新的jdk，[网址](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)。
+
+### 运行
+
+进入jar包所在的目录后，通过如下命令运行
+
+```cmd
+java -jar flight-reservation-1.0.0.jar
+```
+
+## 输入数据
+
+存在两种输入数据的方式：
+
+* 如果当前行存在提示，就直接输入数据，如提示输入用户名，则输入后回车，（登录，发布航班）。
+* 没有输入提示，按照如下格式输入，即 `参数名称1:参数值1,参数名称2:参数值`，逗号和冒号均为英文字符，中文会出错，参数值尽量都用单引号`'`括起，如果参数值中存在冒号和逗号，必须使用单引号。
+
+如添加航班时输入如下数据：
+
+```cmd
+flightID:NJ1009,flightSerial:AAA170529-NJ1009,startTime:'10:00:00',arrivalTime:'11:00:00',startCity:Nanjing,arrivalCity:Beijing,departureDate: 2017-05-29,price: 120,seatCapacity: 120
+```
+
+修改航班：
+
+```cmd
+flightSerial:1,price:100
+```
+
+### 输入规则
+
+1. 添加航班时，必须指定航班ID`flightID`，航班序列号`flightSerial`，起始时间`startTime`，到达时间`arrivalTime`，起飞城市`startCity`，到达城市`arrivalCity`，起飞日期`departureDate`，价格`price`和座位容量`seatCapacity`，如果没有指定到达日期`arrivalDate`，默认为和起飞日期相同，如果起飞和降落跨越零点，必须设置，否则验证不通过。
+2. 时间格式：24小时制，时分秒均为2位数组，用英文冒号隔开，如`14:24:23`，日期格式：`2017-02-12`，年月日之间用间隔号连接。
+3. 管理员只能更新密码
