@@ -10,6 +10,11 @@ jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/
 1. 修改航班存在异常。
 2. 退订航班有异常。
 
+## TodoList
+- [ ] 主类中命令行交互函数进行拆分。
+- [ ] 增加单元测试。
+- [ ] 增加自定义初始化数据功能。
+
 ## 目录结构
 
 ```
@@ -36,6 +41,9 @@ jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/
 
 * 主类是`com.airline.Reservation`，里面主要是和命令行交互的代码，通过调用`service`包中的函数完成操作。
 * `com.airline.DataSource`是数据类，应用程序所有的数据均通过其存储，在程序生命周期中只有一个实例，在主类中初始化。
+* 初始化数据在`resources/init.json`文件中。
+* `resources/const.json`中是错误提示的字符串信息，该文件通过工具`jsonschema2pojo`转换为`Const`类，业务逻辑中使用到的`reply`对象就是该类的实例。
+* `FlightAspectj`类中有对创建和修改航班数据格式的注释说明。
 
 ## 依赖和启动
 
@@ -89,4 +97,4 @@ flightSerial:1,price:100
     
 ### 数据
 
-正常退出后会在当前目录创建`data.json`的文件，
+正常退出后会在当前目录创建`data.json`的文件。
