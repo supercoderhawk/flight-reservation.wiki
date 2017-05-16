@@ -15,7 +15,7 @@ https://github.com/supercoderhawk/flight-reservation/releases/latest
 ## 已知问题
 ~~1. 修改航班存在异常。~~
 
-2. 退订航班有异常。
+~~2. 退订航班有异常。~~
 
 ## TodoList
 - [x] 主类中命令行交互函数进行拆分。
