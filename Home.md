@@ -7,7 +7,8 @@ jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/
 注：由于使用了持续集成，在修改源码提交后上面两个链接中的文件会同步更新。
 
 ## 已知问题
-1. 修改航班存在异常。
+~~1. 修改航班存在异常。~~
+
 2. 退订航班有异常。
 
 ## TodoList
