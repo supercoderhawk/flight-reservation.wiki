@@ -1,14 +1,14 @@
 # 一些说明
 
-~~源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1~~
-
-~~jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar~~
-
-~~注：由于使用了持续集成，在修改源码提交后上面两个链接中的文件会同步更新。~~
-
 本项目使用持续集成进行自动化构建、打包和发布，最新发布的程序jar包和源码地址：
 
 https://github.com/supercoderhawk/flight-reservation/releases/latest
+
+当前版本：v1.0.0.rc1
+
+源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1
+
+jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar
 
 ## 已知问题
 ~~1. 修改航班存在异常。~~
@@ -99,6 +99,14 @@ flightSerial:1,price:100
 1. 密码通过加密后存储，加密算法为SHA-256，具体加密方法如下，其中password为明文密码，salt为注册时随机生成的字符串，称为密码盐：
     1. 管理员：`Encrypt(userName+Encrypt(password)+salt)`
     2. 用户：`Encrypt(IdentityID+Encrypt(password)+salt)`
+
+### 航班
+1. 创建和更新航班的要求在`FlightAspect`类的函数注释里。
+2. 创建航班时，根据座位个数自动创建座位，存储于`freeSeats`字段中，默认格式是`1-N`的数字，通过重写`Util.addSeats`可以产生形如`1-A`、`2-B`格式的座位号。
+
+### 订单
+1. 每个乘客可以订购同一航班的多个座位。
+2. 退订时先输入航班序列号，如果订购和多个座位，再输入订单号退订。
     
 ### 数据
 
