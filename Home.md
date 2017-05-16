@@ -66,8 +66,8 @@ flightSerial:1,price:100
 
 ### 默认账号
 
-管理员：账号：root，密码：123456
-用户：身份证：12345678，密码：123456
+* 管理员：账号：root，密码：123456
+* 用户：身份证：12345678，密码：123456
 
 ### 输入规则
 
@@ -83,4 +83,11 @@ flightSerial:1,price:100
     1. 管理员：`Encrypt(userName+Encrypt(password)+salt)`
     2. 用户：`Encrypt(IdentityID+Encrypt(password)+salt)`
     
+### 数据
 
+正常退出后会在当前目录创建`data.json`的文件，
+
+## 已知问题
+1. 修改航班存在异常。
+2. 开始界面的查询航班会显示所有信息。
+3. 初始化数据有点问题，待改正。
