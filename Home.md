@@ -1,14 +1,16 @@
 # 一些说明
 
+## 项目构建和地址
+
 本项目使用持续集成进行自动化构建、打包和发布，最新发布的程序jar包和源码地址：
 
 https://github.com/supercoderhawk/flight-reservation/releases/latest
 
-当前版本：v1.0.0.rc1
+#### 当前版本：v1.0.0.rc1
 
-源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1
+* 源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1
 
-jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar
+* jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar
 
 ## 已知问题
 ~~1. 修改航班存在异常。~~
