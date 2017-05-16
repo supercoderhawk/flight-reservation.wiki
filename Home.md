@@ -1,10 +1,14 @@
 # 一些说明
 
-源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1
+~~源码：https://codeload.github.com/supercoderhawk/flight-reservation/zip/v1.0.0.rc1~~
 
-jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar
+~~jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/v1.0.0.rc1/flight-reservation-1.0.0.jar~~
 
-注：由于使用了持续集成，在修改源码提交后上面两个链接中的文件会同步更新。
+~~注：由于使用了持续集成，在修改源码提交后上面两个链接中的文件会同步更新。~~
+
+本项目使用持续集成进行自动化构建、打包和发布，最新发布的程序jar包和源码地址：
+
+https://github.com/supercoderhawk/flight-reservation/releases/latest
 
 ## 已知问题
 ~~1. 修改航班存在异常。~~
@@ -12,7 +16,7 @@ jar包：https://github.com/supercoderhawk/flight-reservation/releases/download/
 2. 退订航班有异常。
 
 ## TodoList
-- [ ] 主类中命令行交互函数进行拆分。
+- [x] 主类中命令行交互函数进行拆分。
 - [ ] 增加单元测试。
 - [ ] 增加自定义初始化数据功能。
 
