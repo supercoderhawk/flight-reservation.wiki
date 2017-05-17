@@ -19,7 +19,7 @@ https://github.com/supercoderhawk/flight-reservation/releases/latest
 
 ## TodoList
 - [x] 主类中命令行交互函数进行拆分。
-- [ ] 增加单元测试。
+- [X] 增加单元测试。
 - [ ] 增加自定义初始化数据功能。
 
 ## 目录结构
@@ -49,12 +49,19 @@ https://github.com/supercoderhawk/flight-reservation/releases/latest
 * 主类是`com.airline.Reservation`，里面主要是和命令行交互的代码，通过调用`service`包中的函数完成操作。
 * `com.airline.DataSource`是数据类，应用程序所有的数据均通过其存储，在程序生命周期中只有一个实例，在主类中初始化。
 * 初始化数据在`resources/init.json`文件中。
-* `resources/const.json`中是错误提示的字符串信息，该文件通过工具`jsonschema2pojo`转换为`Const`类，业务逻辑中使用到的`reply`对象就是该类的实例。
-* `FlightAspectj`类中有对创建和修改航班数据格式的注释说明。
+* `resources/const.json`中是错误提示的字符串信息，该文件通过工具`jsonschema2pojo`转换为`Const`类和`Reply`，业务逻辑中使用到的`reply`对象就是`Reply`类的实例。
+* `FlightAspect`类中有对创建和修改航班数据格式的注释说明。
+* `OrderAspect`类中有对更新订单数据的说明。
+* **阅读单元测试源码可以帮助了解程序业务逻辑**
 
 ## 依赖和启动
+* 本项目使用`maven`进行依赖管理和自动化构建，主要使用了四个库：
+    1. `Gson`：谷歌推出的json解析库，用于数据的序列化和反序列化。
+    2. `Aspectjrt`：`Aspectj`的运行时库，用于支持面向切片的编程（AOP）。
+    3. `common-lang`：`Apache`基金会维护的对Java官方标准库的增强库，用于对空字符串的判断和`jsonschema2pojo`插件的代码生成。
+    4. `junit`：java单元测试库，只在测试时使用，不打包。
 
-运行本程序的jre版本至少是1.8，推荐安装最新的jdk，[网址](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)。
+* 运行本程序的jre版本至少是1.8，推荐安装最新的jdk，[网址](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)。
 
 ### 运行
 
